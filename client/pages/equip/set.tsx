@@ -1,6 +1,6 @@
 /** @jsxImportSource @emotion/react */
 
-import { GetStaticProps, NextPage } from 'next';
+import { GetServerSideProps, NextPage } from 'next';
 import EquipPage from 'components/common/EquipPage';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { DEFAULT_LANGUAGE } from 'common/i18n-utils';
@@ -13,7 +13,7 @@ import { ITEMS_PAGE_SIZE } from 'common/constants';
 
 const EquipSetPage: NextPage = () => <EquipPage customSetId={null} />;
 
-export const getStaticProps: GetStaticProps<
+export const getServerSideProps: GetServerSideProps<
   SSRConfig & {
     apolloState: NormalizedCacheObject;
   }
@@ -39,6 +39,7 @@ export const getStaticProps: GetStaticProps<
 
   return {
     props: {
+      locale: selectedLocale,
       ...(await serverSideTranslations(selectedLocale, [
         'common',
         'stat',

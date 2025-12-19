@@ -87,6 +87,7 @@ export const getServerSideProps: GetServerSideProps<
 
     return {
       props: {
+        locale: selectedLocale,
         ...(await serverSideTranslations(selectedLocale, [
           'common',
           'auth',

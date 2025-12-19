@@ -1,7 +1,8 @@
 /** @jsxImportSource @emotion/react */
 
 import { useCallback, useEffect } from 'react';
-import { GetStaticProps, NextPage } from 'next';
+// import { GetStaticProps, NextPage } from 'next';
+import { GetServerSideProps, NextPage } from 'next';
 import { useQuery, useMutation } from '@apollo/client';
 
 import { currentUser } from 'graphql/queries/__generated__/currentUser';
@@ -9,6 +10,7 @@ import { mediaStyles } from 'components/common/Media';
 import Head from 'next/head';
 import currentUserQuery from 'graphql/queries/currentUser.graphql';
 import { useRouter } from 'next/router';
+import { G
 import { Button } from 'antd';
 import { useTranslation } from 'next-i18next';
 import { resendVerificationEmail } from 'graphql/mutations/__generated__/resendVerificationEmail';
@@ -80,14 +82,15 @@ const VerifyEmailPage: NextPage = () => {
   );
 };
 
-export const getStaticProps: GetStaticProps = async ({
+export const getServerSideProps: GetServerSideProps = async ({
   locale,
   defaultLocale,
-}) => {
+)} => {
   const selectedLocale = locale || defaultLocale || DEFAULT_LANGUAGE;
 
   return {
     props: {
+      locale: selectedLocale,
       ...(await serverSideTranslations(selectedLocale, [
         'auth',
         'keyboard_shortcut',

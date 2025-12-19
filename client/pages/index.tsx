@@ -1,7 +1,7 @@
 /** @jsxImportSource @emotion/react */
 
 import BuildPageComponent from 'components/common/BuildPage';
-import { NextPage, GetStaticProps } from 'next';
+import { NextPage, GetServerSideProps } from 'next';
 
 import { createApolloClient } from 'common/apollo';
 import { itemSlots } from 'graphql/queries/__generated__/itemSlots';
@@ -20,7 +20,7 @@ const Index: NextPage = () => {
   return <BuildPageComponent />;
 };
 
-export const getStaticProps: GetStaticProps = async ({
+export const getServerSideProps: GetServerSideProps = async ({
   locale,
   defaultLocale,
 }) => {
@@ -49,6 +49,7 @@ export const getStaticProps: GetStaticProps = async ({
 
   return {
     props: {
+      locale: selectedLocale,
       ...(await serverSideTranslations(selectedLocale, [
         'auth',
         'common',

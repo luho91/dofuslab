@@ -1,7 +1,8 @@
 /** @jsxImportSource @emotion/react */
 
 import { useEffect, useCallback, useContext } from 'react';
-import { GetStaticProps, NextPage } from 'next';
+// import { GetStaticProps, NextPage } from 'next';
+import { GetServerSideProps, NextPage } from 'next';
 import { useQuery, useMutation } from '@apollo/client';
 
 import { currentUser } from 'graphql/queries/__generated__/currentUser';
@@ -38,6 +39,7 @@ const RequestPasswordResetPage: NextPage = () => {
   >(resetPasswordMutation);
 
   useEffect(() => {
+    if (!router.isReady) return;
     if (data?.currentUser?.verified) {
       router.replace('/', {
         pathname: '/',
@@ -182,7 +184,23 @@ const RequestPasswordResetPage: NextPage = () => {
   );
 };
 
-export const getStaticProps: GetStaticProps = async ({
+export const getServerSideProps: GetServerSideProps = async ({
+  locale,
+  defaultLocale,
+}) => {
+  const selectedLocale = locale || defaultLocale || DEFAULT_LANGUAGE;
+
+  return {
+    props: {
+      ...(await serverSideTranslations(selectedLocale, [
+        'auth',
+	'keyboard_shortcut',
+      ])),
+    },
+  };
+};
+
+/** export const getStaticProps: GetStaticProps = async ({
   locale,
   defaultLocale,
 }) => {
@@ -197,6 +215,6 @@ export const getStaticProps: GetStaticProps = async ({
       // extracts data from the server-side apollo cache to hydrate frontend cache
     },
   };
-};
+}; */
 
 export default RequestPasswordResetPage;

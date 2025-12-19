@@ -8,7 +8,7 @@ import { NextPage } from 'next';
 import { notification } from 'antd';
 import { IncomingHttpHeaders } from 'http';
 import { relayStylePagination } from '@apollo/client/utilities';
-import { useRouter } from 'next/router';
+// import { useRouter } from 'next/router';
 import { GraphQLError } from 'graphql/error/GraphQLError';
 
 let apolloClient: ApolloClient<NormalizedCacheObject> | null = null;
@@ -111,12 +111,17 @@ const initApollo = (
 export default (App: NextPage<any>) =>
   function withApollo(props: {
     pageProps: { apolloState: Record<string, NormalizedCacheObject> };
+    locale?: string;
     headers?: IncomingHttpHeaders;
   }) {
     const headers = props.headers || {};
 
-    const router = useRouter();
-    headers['accept-language'] = router.locale;
+    if (props.pageProps?.locale) {
+        headers['accept-language'] = props.pageProps.locale;
+    }
+
+    // const router = useRouter();
+    // headers['accept-language'] = router.locale;
 
     const client = useRef<ApolloClient<NormalizedCacheObject>>(
       initApollo(props.pageProps.apolloState, headers),

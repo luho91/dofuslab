@@ -4,7 +4,7 @@ services:
     image: postgres:14.1
     restart: always
     ports:
-      - 5432:5432
+      - 5555:5432
     environment:
       POSTGRES_PASSWORD: password
       POSTGRES_USER: postgres
@@ -22,7 +22,7 @@ services:
     image: redis:6.2
     restart: always
     ports:
-      - 6379:6379
+      - 6333:6379
     healthcheck:
       test: ['CMD', 'redis-cli', 'ping']
       interval: 10s
@@ -31,14 +31,15 @@ services:
   client:
     build: ./client/
     ports:
-      - 3000:3000
-      - 9229:9229
-      - 9230:9230
+      - 3001:3000
+      - 9239:9229
+      - 9240:9230
     depends_on:
       - server
     restart: always
     environment:
-      - NODE_ENV=development
+      NODE_ENV: development
+      NEXT_PUBLIC_GRAPHQL_URI: "http://server:5000/graphql"
     develop:
       watch:
         - action: sync
@@ -48,7 +49,11 @@ services:
     build: ./server/
     restart: always
     ports:
-      - 5000:5000
+      - 5001:5000
+    environment:
+      DB_POOL_SIZE: 20
+      DB_MAX_OVERFLOW: 40
+      DB_POOL_TIMEOUT: 60
     # healthcheck:
     #   test: curl -s http://localhost:5000/
     #   interval: 150s
@@ -63,7 +68,7 @@ services:
     # https://hub.docker.com/_/nginx
     build: ./nginx/
     ports:
-      - 8080:80
+      - 8088:80
     depends_on:
       - client
     restart: always

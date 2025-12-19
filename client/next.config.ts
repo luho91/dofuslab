@@ -13,6 +13,7 @@ import { NextConfig } from 'next';
 import { Configuration } from 'webpack';
 
 const nextConfig: NextConfig = withBundleAnalyzer({
+  staticPageGenerationTimeout: 180,
   turbopack: {
     root: path.join(__dirname, '..'),
     rules: {
